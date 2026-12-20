@@ -15,7 +15,7 @@ namespace RaceElement.HUD.Common.Overlays.Driving.InputTrace;
     Authors = ["Reinier Klarenberg, Dirk Wolf"],
     OverlayType = OverlayType.Drive,
     OverlayCategory = OverlayCategory.Inputs,
-    UnsupportedGames = Game.MicrosoftFlightSimulator2020 | Game.MicrosoftFlightSimulator2024
+    UnsupportedGames = Game.MicrosoftFlightSimulator2020 | Game.MicrosoftFlightSimulator2024 | Game.StarCitizen
 )]
 internal sealed class InputTraceOverlay(Rectangle rectangle) : CommonAbstractOverlay(rectangle, "Input Trace")
 {
@@ -56,7 +56,7 @@ internal sealed class InputTraceOverlay(Rectangle rectangle) : CommonAbstractOve
         if (!IsPreviewing && _dataCollector != null)
         {
             _dataCollector.OnCollected -= OnNewData;
-            _dataCollector.CancelJoin();
+            _dataCollector.Dispose();
         }
 
         _graph?.Dispose();

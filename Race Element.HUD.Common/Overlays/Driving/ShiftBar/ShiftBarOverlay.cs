@@ -13,7 +13,7 @@ namespace RaceElement.HUD.Common.Overlays.Driving.ShiftBar;
 [Overlay(
     Name = "Shift Bar",
     Description = "A lightweight RPM Bar. Can render up to 200 Hz for some simulators.",
-    UnsupportedGames = Game.DirtRally2 | Game.MicrosoftFlightSimulator2020 | Game.MicrosoftFlightSimulator2024,
+    UnsupportedGames = Game.DirtRally2 | Game.MicrosoftFlightSimulator2020 | Game.MicrosoftFlightSimulator2024 | Game.StarCitizen,
     Authors = ["Reinier Klarenberg"]
 )]
 internal sealed class ShiftBarOverlay : CommonAbstractOverlay
@@ -176,7 +176,7 @@ internal sealed class ShiftBarOverlay : CommonAbstractOverlay
         foreach (var item in _cachedColorBars) item.Dispose();
         _cachedColorBars.Clear();
 
-        _maxRpmDetectionJob?.CancelJoin();
+        _maxRpmDetectionJob?.Dispose();
         _upshiftDataPanel?.Dispose();
     }
 
