@@ -6,6 +6,16 @@ public static class ReleaseNotes
 {
     internal static readonly Dictionary<string, string> Notes = new()
     {
+        {"2.9.2.6", "Race Element"+
+                    "\n- (skeleton, notes to be filled)"},
+        {"2.9.2.4", "Race Element"+
+                    "\n- Updated YamlDotNet package due to vulnerability (CVE-2026-142212)."+
+                    "\n\nStar Citizen HUDs"+
+                    "\n- Game Performance HUD: the server row now only shows server fps. The fps row always fits 3 digits without scrolling. Slightly smaller padding and a lower minimum font size."+
+                    "\n- Added Hunger And Thirst HUD: hunger and thirst bars with percentage and a live countdown to your configurable warning threshold, estimated from the recent drain rate."},
+        {"2.9.2.2", "Star Citizen HUDs"+
+                    "\n- Added Game Performance HUD: client FPS, ping, packet loss, shard, VRAM, frame times and server hitches, plus a full-width ping bar graph. Requires debug telemetry enabled in the game's FOIP options."+
+                    "\n- The SC HUDs now honor the always-visible toggle."},
         {"2.9.2.0", "Star Citizen"+
                     "\n- Added support for Star Citizen. Enable Game Telemetry in the game options (FOIP) and enter the passphrase in Settings -> Games -> Star Citizen."+
                     "\n\nStar Citizen HUDs"+
